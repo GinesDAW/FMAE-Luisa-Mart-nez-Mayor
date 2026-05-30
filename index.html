@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="color-scheme" content="light only">
+    <meta name="darkreader-lock">
+    <title>AMFE en Enfermería - Gestión de Riesgos Sanitarios</title>
+    
+    <!-- Bootstrap 5 CSS + Icons + Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: transparent !important;
+            scroll-behavior: smooth;
+        }
+        
+        html {
+            background: transparent !important;
+        }
+        
+        .bg-enfermeria {
+            background: linear-gradient(135deg, #0b5e7e 0%, #0a4c6e 100%);
+        }
+        
+        .btn-primary-custom {
+            background-color: #1a7f62;
+            border-color: #1a7f62;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: #0f5e48;
+            border-color: #0f5e48;
+            transform: translateY(-2px);
+        }
+        
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1rem 2rem rgba(0,0,0,0.1) !important;
+        }
+        
+        .bg-soft-light {
+            background-color: #eef2f5;
+        }
+        
+        .tabla-amfe thead {
+            background-color: #0a4c6e;
+            color: white;
+        }
+        
+        .tabla-amfe th, .tabla-amfe td {
+            vertical-align: middle;
+            text-align: center;
+        }
+        
+        .npr-badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #d32f2f;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        
+        footer a {
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        footer a:hover {
+            opacity: 0.7;
+            text-decoration: underline;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(9, 54, 78, 0.85), rgba(9, 54, 78, 0.85)), url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            border-radius: 0 0 1.5rem 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                border-radius: 0 0 1rem 1rem;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+            .display-5 {
+                font-size: 1.7rem;
+            }
+        }
+        
+        .step-number {
+            width: 45px;
+            height: 45px;
+            background-color: #1a7f62;
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .bg-npr {
+            background-color: #fff3e0;
+            border-left: 5px solid #d32f2f;
+        }
+        
+        .foto-perfil {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #1a7f62;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+        }
+        
+        .bg-ia {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .experiencia-card {
+            border-left: 4px solid #1a7f62;
+            transition: all 0.3s;
+        }
+        
+        .experiencia-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<!-- BARRA DE NAVEGACIÓN ACTUALIZADA CON SOBRE MÍ -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-enfermeria sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-clipboard2-heart-fill me-2"></i>AMFE · Enfermería
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2">
+                <li class="nav-item"><a class="nav-link active" href="#inicio"><i class="bi bi-house-door"></i> Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="#que-es"><i class="bi bi-question-circle"></i> ¿Qué es AMFE?</a></li>
+                <li class="nav-item"><a class="nav-link" href="#fases"><i class="bi bi-diagram-3"></i> Fases</a></li>
+                <li class="nav-item"><a class="nav-link" href="#ejemplo"><i class="bi bi-table"></i> Ejemplo práctico</a></li>
+                <li class="nav-item"><a class="nav-link" href="#npr"><i class="bi bi-exclamation-triangle"></i> NPR</a></li>
+                <li class="nav-item"><a class="nav-link" href="#recursos"><i class="bi bi-download"></i> Recursos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#sobre-mi"><i class="bi bi-person-circle"></i> Sobre Mí</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO / INICIO -->
+<section id="inicio" class="hero-section py-5 mb-5">
+    <div class="container py-4 py-md-5 text-center text-md-start">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <span class="badge bg-light text-dark mb-3 fs-6"><i class="bi bi-shield-check"></i> Gestión proactiva de riesgos</span>
+                <h1 class="display-4 fw-bold mb-3">Método AMFE en <span class="text-warning">Enfermería</span></h1>
+                <p class="lead mb-4">Análisis de Modos y Efectos de Fallos aplicado a procesos asistenciales. Previene errores, mejora la seguridad del paciente y optimiza cuidados críticos.</p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-md-start">
+                    <a href="#ejemplo" class="btn btn-light btn-lg"><i class="bi bi-eye"></i> Ver caso clínico</a>
+                    <a href="#recursos" class="btn btn-outline-light btn-lg"><i class="bi bi-file-earmark-pdf"></i> Plantilla descargable</a>
+                </div>
+            </div>
+            <div class="col-md-5 mt-4 mt-md-0 text-center">
+                <i class="bi bi-clipboard-data" style="font-size: 9rem; opacity: 0.9;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container mb-5">
+
+    <!-- ¿QUÉ ES AMFE? -->
+    <section id="que-es" class="mb-5 pt-3">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <span class="step-number mb-3">01</span>
+                <h2 class="fw-bold mt-2">¿Qué es el análisis <span class="text-info">AMFE</span>?</h2>
+                <p class="fs-5">El <strong>Análisis de Modos y Efectos de Fallos (AMFE)</strong> es una metodología sistemática para identificar <strong>posibles fallos</strong> en un proceso antes de que ocurran, evaluando su gravedad, frecuencia y capacidad de detección.</p>
+                <p>En el ámbito sanitario y especialmente en enfermería, se usa para <strong>reducir eventos adversos</strong>, mejorar la administración de medicamentos, prevenir caídas, infecciones nosocomiales y errores en curas o procedimientos.</p>
+                <div class="mt-3">
+                    <i class="bi bi-check-circle-fill text-success me-1"></i> Enfoque preventivo <br>
+                    <i class="bi bi-check-circle-fill text-success me-1"></i> Multidisciplinar (enfermeras, supervisores, calidad) <br>
+                    <i class="bi bi-check-circle-fill text-success me-1"></i> Basado en datos y consenso clínico
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card shadow border-0 bg-soft-light p-3">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold"><i class="bi bi-calculator-fill me-2"></i> Fórmula del NPR</h5>
+                        <p class="card-text fs-3 fw-bold text-center text-primary">NPR = G × O × D</p>
+                        <ul class="list-group list-group-flush bg-transparent">
+                            <li class="list-group-item bg-transparent"><strong>G = Gravedad</strong> (1-10): impacto del fallo en el paciente</li>
+                            <li class="list-group-item bg-transparent"><strong>O = Ocurrencia</strong> (1-10): frecuencia con que ocurre</li>
+                            <li class="list-group-item bg-transparent"><strong>D = Detección</strong> (1-10): facilidad para detectarlo antes de que afecte</li>
+                        </ul>
+                        <div class="alert alert-secondary mt-3 mb-0">
+                            🔥 <strong>NPR alto (≥ 100-125)</strong> → Acción prioritaria para rediseñar el proceso.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FASES DEL AMFE -->
+    <section id="fases" class="mb-5 pt-4">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold"><i class="bi bi-kanban"></i> Fases del AMFE en Enfermería</h2>
+            <p class="text-muted">Paso a paso para implementar un análisis de riesgos en una unidad clínica</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm border-0 card-hover">
+                    <div class="card-body text-center">
+                        <div class="bg-info bg-opacity-10 rounded-circle p-3 d-inline-block mb-3"><i class="bi bi-map fs-1 text-info"></i></div>
+                        <h5>1. Definir alcance</h5>
+                        <p>Seleccionar un proceso enfermero crítico: "Administración de anticoagulantes", "Prevención de UPP", "Manejo de bombas de infusión".</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm border-0 card-hover">
+                    <div class="card-body text-center">
+                        <div class="bg-danger bg-opacity-10 rounded-circle p-3 d-inline-block mb-3"><i class="bi bi-exclamation-diamond fs-1 text-danger"></i></div>
+                        <h5>2. Identificar fallos</h5>
+                        <p>Listar todo lo que puede salir mal (modos de fallo): dosis errónea, identificación incorrecta del paciente, etiquetado equivocado.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm border-0 card-hover">
+                    <div class="card-body text-center">
+                        <div class="bg-warning bg-opacity-10 rounded-circle p-3 d-inline-block mb-3"><i class="bi bi-bar-chart-steps fs-1 text-warning"></i></div>
+                        <h5>3. Evaluar NPR</h5>
+                        <p>Equipo multidisciplinar asigna G, O, D y calcula NPR. Se ordenan fallos por prioridad.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm border-0 card-hover">
+                    <div class="card-body text-center">
+                        <div class="bg-success bg-opacity-10 rounded-circle p-3 d-inline-block mb-3"><i class="bi bi-check2-all fs-1 text-success"></i></div>
+                        <h5>4. Acciones + mejora</h5>
+                        <p>Diseñar barreras, protocolos, checklists y formación. Reevaluar NPR tras implantar mejoras.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EJEMPLO PRÁCTICO: TABLA AMFE (ADMINISTRACIÓN DE MEDICACIÓN) -->
+    <section id="ejemplo" class="mb-5 pt-4">
+        <div class="bg-white rounded-4 shadow p-4 p-md-5">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold"><i class="bi bi-hospital"></i> Ejemplo real AMFE en enfermería</h2>
+                <p class="lead">Proceso analizado: <strong>“Administración de medicación por vía intravenosa en planta de hospitalización”</strong></p>
+                <span class="badge bg-secondary mb-2">Unidad de Medicina Interna – Equipo de calidad</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered tabla-amfe align-middle">
+                    <thead>
+                        <tr><th>Modo de fallo</th><th>Efecto sobre paciente</th><th>G</th><th>O</th><th>D</th><th>NPR</th><th>Acción recomendada</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="table-danger"><td>Error de paciente (identificación incorrecta)</td><td>Medicación administrada a persona equivocada → reacción adversa grave</td><td>9</td><td>4</td><td>5</td><td class="fw-bold">180</td><td>Uso obligatorio de doble identificador (nombre + fecha nacimiento) y pulsera identificativa.</td></tr>
+                        <tr class="table-warning"><td>Error de dosis (sobredosis / infradosificación)</td><td>Toxicidad o falta de efecto terapéutico</td><td>8</td><td>6</td><td>4</td><td class="fw-bold">192</td><td>Implementar cálculo automatizado en dispensador; doble check enfermero.</td></tr>
+                        <tr class="table-warning"><td>Infusión errónea (velocidad incorrecta)</td><td>Arritmias, edema agudo pulmón</td><td>8</td><td>5</td><td>3</td><td class="fw-bold">120</td><td>Usar bombas de infusión con programas validados; checklist previo.</td></tr>
+                        <tr class="table-danger"><td>Etiquetado erróneo de la medicación preparada</td><td>Confusión entre fármacos (ej. potasio vs suero salino)</td><td>10</td><td>3</td><td>6</td><td class="fw-bold">180</td><td>Etiquetado en sala limpia con doble lectura y códigos de color.</td></tr>
+                        <tr class="table-danger"><td>Alergia no registrada en historia</td><td>Shock anafiláctico</td><td>9</td><td>4</td><td>5</td><td class="fw-bold">180</td><td>Alerta roja en historia clínica + preguntar siempre al paciente/cuidador.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="alert alert-success mt-3">
+                <i class="bi bi-graph-up"></i> <strong>Resultado de la intervención:</strong> Tras aplicar las acciones, el NPR medio se redujo un 68% en los siguientes 6 meses.
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓMO CALCULAR NPR DETALLADO -->
+    <section id="npr" class="mb-5 bg-soft-light rounded-4 p-4 p-md-5">
+        <div class="row">
+            <div class="col-lg-5">
+                <div class="sticky-lg-top" style="top: 80px;">
+                    <span class="npr-badge mb-2">Factor crítico</span>
+                    <h2 class="fw-bold">Número de Prioridad de Riesgo (NPR)</h2>
+                    <p>Escalas estandarizadas para enfermería basadas en la experiencia clínica.</p>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Risk_Matrix_Example.svg/1024px-Risk_Matrix_Example.svg.png" alt="matriz riesgo" class="img-fluid rounded mt-2 d-none d-lg-block">
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="accordion" id="accordionNPR">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#gravedad">Gravedad (G) – Impacto en el paciente</button></h2>
+                        <div id="gravedad" class="accordion-collapse collapse show" data-bs-parent="#accordionNPR"><div class="accordion-body">1-2: leve sin daño permanente; 3-4: daño moderado reversible; 5-6: daño grave con secuelas; 7-8: peligro vital; 9-10: muerte o discapacidad permanente.</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ocurrencia">Ocurrencia (O) – Frecuencia del fallo</button></h2>
+                        <div id="ocurrencia" class="accordion-collapse collapse" data-bs-parent="#accordionNPR"><div class="accordion-body">1: improbable (1/1.500.000); 3-4: bajo (1/80.000); 6: moderado (1/2.000); 8-9: alto frecuente; 10: muy elevado (>1/2).</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#deteccion">Detección (D) – Capacidad de detectar antes de dañar</button></h2>
+                        <div id="deteccion" class="accordion-collapse collapse" data-bs-parent="#accordionNPR"><div class="accordion-body">1-2: casi siempre detectado; 5-6: probabilidad media; 9-10: casi imposible de detectar. D alto = sistema deficiente.</div></div>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 bg-npr rounded-3">
+                    <i class="bi bi-lightbulb fs-4 float-end"></i>
+                    <strong>📌 Importante en enfermería:</strong> Un NPR > 100 requiere acción inmediata. Si el fallo implica <u>daño grave</u> (G ≥ 8) aunque NPR sea moderado, también se debe intervenir.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RECURSOS Y PLANTILLAS -->
+    <section id="recursos" class="mb-5 pt-3">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card border-0 shadow h-100">
+                    <div class="card-body">
+                        <i class="bi bi-file-spreadsheet fs-1 text-success"></i>
+                        <h4 class="mt-2">Plantilla AMFE para descargar</h4>
+                        <p>Hoja Excel editable con campos automáticos de NPR, priorización y gráficos de riesgo.</p>
+                        <a href="#" class="btn btn-outline-success" onclick="alert('Demo: en tu proyecto real puedes enlazar un archivo desde Google Drive. Sube tu plantilla y comparte el enlace.'); return false;"><i class="bi bi-download"></i> Simular descarga (ejemplo)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card border-0 shadow h-100">
+                    <div class="card-body">
+                        <i class="bi bi-journal-bookmark-fill fs-1 text-primary"></i>
+                        <h4 class="mt-2">Bibliografía recomendada</h4>
+                        <ul>
+                            <li>Institute for Healthcare Improvement (IHI) – FMEA Tool</li>
+                            <li>Ministerio de Sanidad - Seguridad del Paciente: AMFE en unidades de hospitalización</li>
+                            <li>Joint Commission: Reducing medication errors with proactive risk assessment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === NUEVA SECCIÓN: SOBRE MÍ === -->
+    <section id="sobre-mi" class="mb-5 pt-4">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold"><i class="bi bi-person-circle"></i> Sobre Mí</h2>
+            <p class="text-muted">Conoce a la autora de este proyecto</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Columna izquierda: Foto y datos -->
+            <div class="col-lg-4 text-center">
+                <div class="card border-0 shadow-sm p-4 h-100">
+                    <!-- Foto de perfil (avatar genérico profesional) -->
+                    <img src="image.png" alt="Luisa Martínez Mayor" class="foto-perfil mx-auto mb-3">
+                    <h3 class="fw-bold mt-2">Luisa Martínez Mayor</h3>
+                    <p class="text-muted"><i class="bi bi-mortarboard-fill"></i> Estudiante de Enfermería</p>
+                    <div class="d-flex justify-content-center gap-3 mt-2">
+                        <span class="badge bg-primary">📚 3º curso</span>
+                        <span class="badge bg-success">🏥 Futura Enfermera</span>
+                        <span class="badge bg-info">💻 Gestión de calidad</span>
+                    </div>
+                    <hr>
+                    <div class="text-start mt-3">
+                        <p><i class="bi bi-envelope-fill text-primary me-2"></i> Lmmartinez27@alu.ucam.edu</p>
+                        <p><i class="bi bi-geo-alt-fill text-danger me-2"></i> Murcia, España</p>
+                        <p><i class="bi bi-hospital-fill text-info me-2"></i> Universidad Católica San Antonio de Murcia</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Columna derecha: Biografía y experiencia con IA -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm p-4 h-100">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-chat-quote-fill text-primary me-2"></i> Mi trayectoria</h4>
+                    <p>Soy estudiante de Enfermería en 3º curso, apasionada por la <strong>seguridad del paciente</strong> y la <strong>gestión de riesgos clínicos</strong>. He realizado prácticas en el Hospital Universitario La Paz, donde descubrí la importancia de herramientas como el AMFE para prevenir errores asistenciales.</p>
+                    
+                    <h4 class="fw-bold mt-4 mb-3"><i class="bi bi-robot text-info me-2"></i> Cómo creé esta web con Inteligencia Artificial</h4>
+                    
+                    <div class="bg-ia rounded-4 p-4 mb-3 text-white">
+                        <i class="bi bi-stars fs-1 mb-2 d-inline-block"></i>
+                        <p class="lead fw-semibold">"La IA me permitió desarrollar un recurso profesional sin saber programación"</p>
+                    </div>
+                    
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 experiencia-card">
+                                <i class="bi bi-chat-dots-fill fs-3 text-primary"></i>
+                                <h6 class="fw-bold mt-2">Generación del contenido</h6>
+                                <p class="small">Utilicé asistentes de IA para estructurar la información del método AMFE adaptado a enfermería, incluyendo tablas, ejemplos clínicos y referencias.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 experiencia-card">
+                                <i class="bi bi-code-square fs-3 text-success"></i>
+                                <h6 class="fw-bold mt-2">Código y diseño responsive</h6>
+                                <p class="small">Con prompts específicos, generé el código HTML/CSS completo con Bootstrap 5, garantizando que se viera bien en móvil y escritorio.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 experiencia-card">
+                                <i class="bi bi-google fs-3 text-warning"></i>
+                                <h6 class="fw-bold mt-2">Inserción en Google Sites</h6>
+                                <p class="small">Aprendí a solucionar los problemas de incrustación de código, pero elegí implementar directamente el código más flexible de la IA a través de VSCode.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 experiencia-card">
+                                <i class="bi bi-lightbulb-fill fs-3 text-danger"></i>
+                                <h6 class="fw-bold mt-2">Reflexión final</h6>
+                                <p class="small">La IA no sustituye el criterio enfermero, pero es una herramienta increíble para crear materiales docentes y divulgativos de calidad.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-secondary mt-4 mb-0">
+                        <i class="bi bi-quote"></i> Esta web es el resultado de combinar mis conocimientos en enfermería con las capacidades de la Inteligencia Artificial. El contenido clínico ha sido revisado y validado por mí, mientras que la IA me ayudó con la estructura, el diseño y el código.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FIN SECCIÓN SOBRE MÍ -->
+
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-enfermeria text-white pt-5 pb-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <h5><i class="bi bi-clipboard2-heart"></i> AMFE Enfermería</h5>
+                <p>Recurso educativo para la mejora de la calidad asistencial y la seguridad clínica.</p>
+            </div>
+            <div class="col-md-4 mb-3">
+            <h6>Enlaces útiles</h6>
+<ul class="list-unstyled">
+    <li class="mb-2">
+        <a href="https://www.who.int/news-room/fact-sheets/detail/patient-safety" target="_blank" rel="noopener noreferrer" class="text-white">
+            <i ></i> OMS - Seguridad del Paciente
+        </a>
+    </li>
+    <li class="mb-2">
+        <a href="https://www.ismp.org/" target="_blank" rel="noopener noreferrer" class="text-white">
+            <i ></i> ISMP - Prevención de errores de medicación
+        </a>
+    </li>
+    <li class="mb-2">
+        <a href="https://www.ahrq.gov/patient-safety/settings/hospital/resource/failuremode.html" target="_blank" rel="noopener noreferrer" class="text-white">
+            <i ></i> AHRQ - Guía HFMEA (EE. UU.)
+        </a>
+    </li>
+    <li class="mb-2">
+        <a href="https://www.seguridaddelpaciente.es/" target="_blank" rel="noopener noreferrer" class="text-white">
+            <i></i> Ministerio de Sanidad (España) - Seguridad del Paciente
+        </a>
+    </li>
+</ul>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h6>Contacto formativo</h6>
+                <p><i class="bi bi-envelope"></i> enfermeria.calidad@ejemplo.com</p>
+                <p><i class="bi bi-building"></i> Seminario de IA Generativa / Grado en Enfermería</p>
+                <hr class="bg-white">
+                <p class="small mb-0"><i class="bi bi-robot"></i> Web creada con asistencia de IA por Luisa Martínez</p>
+            </div>
+        </div>
+        <hr class="bg-white">
+        <div class="text-center small">
+            &copy; 2026 Método AMFE en Enfermería | Contenido basado en evidencia | Diseño responsive con Bootstrap 5
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
